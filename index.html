@@ -44,6 +44,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
+  padding-top:0;
   background:
     radial-gradient(900px 500px at 12% -5%,rgba(239,128,24,.14) 0%,transparent 60%),
     radial-gradient(700px 500px at 95% 8%,rgba(112,115,114,.16) 0%,transparent 62%),
@@ -56,14 +57,14 @@ body{
   padding-bottom:max(44px,env(safe-area-inset-bottom,0px));
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-.03em}
+h1{font-size:clamp(22px,2.9vw,31px);font-weight:700;letter-spacing:-.03em}
 h2{font-size:19px;font-weight:600;display:flex;gap:11px;align-items:center;flex-wrap:wrap;color:var(--fg)}
 h2 .n{font:700 10px var(--f);letter-spacing:.16em;color:#17191A;background:linear-gradient(135deg,var(--ih-orange-hi),var(--ih-orange-lo));border-radius:7px;padding:5px 9px}
 h3{font-size:15px;font-weight:600;letter-spacing:.01em}
 p{margin:0}
-.lead{color:var(--muted);max-width:76ch;font-size:15px}
+.lead{color:var(--muted);max-width:86ch;font-size:13.5px}
 
 /* barra de marca */
 .brandbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;
@@ -76,7 +77,7 @@ p{margin:0}
 .logo .only-print{display:none}
 .logo .dept{font:500 10.5px/1.4 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line-2);padding-left:16px}
 .version{font:600 10.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--ih-orange);background:rgba(239,128,24,.12);border:1px solid rgba(239,128,24,.28);border-radius:999px;padding:7px 13px;font-variant-numeric:tabular-nums}
-header{display:flex;flex-direction:column;gap:12px;padding:6px 2px 2px}
+header{display:flex;flex-direction:column;gap:5px;padding:2px 2px 0}
 .eyebrow{font:600 10.5px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--ih-orange);display:inline-block}
 section{display:flex;flex-direction:column;gap:13px}
 
@@ -120,7 +121,7 @@ input[type=radio]{accent-color:var(--ih-orange);width:16px;height:16px;flex:none
   background:radial-gradient(circle at 32% 26%,var(--ih-orange-hi) 0%,var(--ih-orange) 48%,var(--ih-orange-lo) 100%);
   box-shadow:0 18px 48px rgba(239,128,24,.38),inset 0 -10px 28px rgba(0,0,0,.18);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1A1410;text-align:center}
-.orb b{font:700 40px/1 var(--f);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.orb b{font:700 34px/1 var(--f);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .orb span{font:600 10px/1.3 var(--f);letter-spacing:.14em;text-transform:uppercase;opacity:.82;max-width:120px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -130,6 +131,69 @@ input[type=radio]{accent-color:var(--ih-orange);width:16px;height:16px;flex:none
 .kpi::after{content:'';position:absolute;left:18px;top:0;width:28px;height:2px;background:var(--ih-orange);border-radius:0 0 3px 3px}
 .kpi b{display:block;font:700 29px/1.05 var(--f);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 .kpi span{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ---- disposicion de trabajo: parametros a la vista junto al resultado ---- */
+.work{display:grid;grid-template-columns:minmax(330px,380px) minmax(0,1fr);gap:18px;align-items:start}
+.col-par{position:sticky;top:12px}
+.col-res{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media(max-width:1080px){
+  .work{grid-template-columns:1fr}
+  .col-par{position:static}
+}
+
+/* barra fija con las cifras clave mientras se edita */
+.strip{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:10px 16px;border-radius:14px;margin-bottom:2px;
+  background:rgba(30,34,37,.92);backdrop-filter:blur(14px);
+  border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.strip b{font:700 16px var(--f);color:#fff;font-variant-numeric:tabular-nums;margin-left:5px}
+.strip>span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.strip .s-id{font:600 12.5px var(--f);color:var(--ih-orange-hi);letter-spacing:.02em;
+  max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .s-dim{font-variant-numeric:tabular-nums}
+.strip .s-sep{flex:1;min-width:0}
+.strip .s-add{margin-left:auto}
+@media(max-width:700px){
+  .strip{gap:5px 7px;padding:8px 11px;border-radius:12px}
+  .strip b{font-size:14px;margin-left:3px}
+  .strip>span{font-size:10px}
+  .strip .s-sep{flex-basis:100%;height:0}
+  .strip .s-add{margin-left:auto;padding:5px 12px}
+}
+/* En el celular el encabezado cede espacio: se baja a ver cifras, no a leer. */
+@media(max-width:620px){
+  .brandbar{padding:11px 14px;gap:10px}
+  .logo{gap:11px}
+  .logo .dept{display:none}
+  .version{padding:5px 10px;font-size:9.5px}
+  h1{font-size:21px}
+  .lead{font-size:12.5px;line-height:1.45}
+  .wrap{gap:12px}
+  .work{gap:12px}
+  .col-res{gap:12px}
+}
+
+/* formulario denso: dos campos por fila donde cabe */
+.col-par .card{padding:15px 16px;gap:10px}
+.col-par .field label{font-size:11px}
+.col-par .field input,.col-par .field select{padding:8px 11px;font-size:14px;border-radius:9px}
+.par-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.par-grid .full{grid-column:1/-1}
+.col-par h3{font-size:10.5px}
+.col-par .hint{font-size:10.5px}
+.col-par .radio-group{gap:8px}
+.col-par .radio-group label{padding:7px 11px;font-size:12.5px}
+.col-par > .cols{grid-template-columns:1fr;gap:12px}   /* las dos tarjetas, una sobre otra */
+.col-par .card .cols{gap:9px;grid-template-columns:1fr 1fr}
+.col-par .field{min-width:0}
+.col-par .field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-par .row{gap:7px}
+.col-par .row .btn{flex:1;padding:9px 10px;font-size:12px;white-space:nowrap}
+.col-par .row .btn.primary{flex-basis:100%}
+.col-res h2,.col-par h2{font-size:15px;gap:9px}
+.col-res h2 .n,.col-par h2 .n{font-size:9px;padding:4px 7px}
+.col-res .kpi{padding:12px 14px}
+.col-res .kpi b{font-size:24px}
 
 .brand-act{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .btn-inst{font:600 11.5px var(--f);letter-spacing:.04em;color:#1A1410;
@@ -159,14 +223,14 @@ input[type=radio]{accent-color:var(--ih-orange);width:16px;height:16px;flex:none
 @media print{.upd{display:none!important}}
 
 /* panel héroe del acero */
-.hero2{display:grid;grid-template-columns:240px minmax(0,1fr) 250px;gap:28px;align-items:center;
+.hero2{display:grid;grid-template-columns:210px minmax(0,1fr) 220px;gap:20px;align-items:center;
   padding:24px 26px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
   background:radial-gradient(420px 260px at 0% 50%,rgba(239,128,24,.13),transparent 70%),
              radial-gradient(360px 220px at 100% 0%,rgba(112,115,114,.12),transparent 70%),var(--panel)}
-@media(max-width:1000px){.hero2{grid-template-columns:1fr;justify-items:center}.h2-mid{width:100%}}
-.h2-orb{position:relative;width:240px;height:240px;flex:none}
+@media(max-width:1180px){.hero2{grid-template-columns:1fr;justify-items:center}.h2-mid{width:100%}}
+.h2-orb{position:relative;width:210px;height:210px;flex:none;justify-self:center}
 .h2-orb .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.h2-orb .orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:148px;height:148px}
+.h2-orb .orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:130px;height:130px}
 .ring-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:7}
 .ring-val{fill:none;stroke:url(#gRing);stroke-width:7;stroke-linecap:round;
   transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(239,128,24,.55))}
@@ -186,21 +250,21 @@ input[type=radio]{accent-color:var(--ih-orange);width:16px;height:16px;flex:none
 .stack-leg span{display:flex;align-items:center;gap:6px}
 .stack-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .stack-leg b{color:#fff;font-weight:600}
-.h2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-@media(max-width:620px){.h2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.h2-stats>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.h2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}
+@media(max-width:1240px){.h2-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.h2-stats>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
 .h2-stats b{display:block;font:700 19px/1.1 var(--f);color:#fff;font-variant-numeric:tabular-nums}
-.h2-stats span{font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+.h2-stats span{font-size:10px;color:var(--muted);letter-spacing:.02em;line-height:1.3;display:block}
 .h2-stats .warn b{color:var(--ih-orange-hi)}
 .h2-gauges{display:grid;grid-template-columns:1fr 1fr;gap:14px;justify-items:center}
-.gauge{position:relative;width:118px;height:118px}
+.gauge{position:relative;width:104px;height:104px}
 .gauge svg{width:100%;height:100%;overflow:visible}
 .g-track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:7;stroke-linecap:round}
 .g-val{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}
 .g-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.g-num b{font:700 26px/1 var(--f);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.g-num b{font:700 23px/1 var(--f);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .g-num b small{font-size:13px;color:var(--muted);font-weight:600;margin-left:1px}
-.g-num span{font:600 9.5px/1.3 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px;max-width:80px}
+.g-num span{font:600 8.5px/1.25 var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px;max-width:72px}
 
 /* tarjetas de perfil */
 .kpi-ic{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
@@ -321,17 +385,28 @@ footer .sep{opacity:.35}
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5v9m0 0L4.5 7M8 10.5 11.5 7M2 12.5v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Instalar app
     </button>
-    <span class="version" title="Versión de lógica y fecha de revisión">v07.7 · 2026.11</span>
+    <span class="version" title="Versión de lógica y fecha de revisión">v07.8 · 2026.11</span>
   </div>
 </div>
 
 <header>
-  <span class="eyebrow">Verificación y pedido de materiales</span>
   <h1>Cubicador de tabiquería <span style="color:var(--ih-orange)">steel frame</span></h1>
-  <p class="lead">Calcula montantes, canales, traslapos y planchas de yeso-cartón con despiece real de plancha. Carga las composiciones del manual, personaliza cada cara y acumula los muros para generar la lista unificada de materiales.</p>
+  <p class="lead">Montantes, canales, traslapos y planchas con despiece real. Acumula los muros y genera la lista unificada de materiales.</p>
 </header>
 
-<section aria-labelledby="s-par">
+<div class="strip" id="strip" aria-live="polite">
+  <span class="s-id" id="st-id">Muro 1</span>
+  <span class="s-dim" id="st-dim">5,00 × 3,00 m</span>
+  <span class="s-sep"></span>
+  <b id="st-c">—</b><span>C</span>
+  <b id="st-u">—</b><span>U</span>
+  <b id="st-p">—</b><span>planchas</span>
+  <b id="st-a">—</b><span>aprov.</span>
+  <button type="button" class="btn primary slim s-add" id="b-add-strip">Añadir</button>
+</div>
+
+<div class="work">
+<section aria-labelledby="s-par" class="col-par">
   <h2 id="s-par"><span class="n">01</span>Parámetros del muro actual</h2>
   <div class="cols">
     <div class="card">
@@ -340,11 +415,13 @@ footer .sep{opacity:.35}
         <label for="in-nombre">Identificador / nombre</label>
         <input id="in-nombre" type="text" placeholder="Ej: TAB_B_01, ST-04, Muro Pasillo" value="Muro 1" autocomplete="off">
       </div>
-      <div class="field"><label for="in-largo">Largo del muro (m)</label><input id="in-largo" type="number" value="5.00" min="0.6" max="500" step="0.05" inputmode="decimal"></div>
-      <div class="field"><label for="in-alto">Alto losa a losa (m)</label><input id="in-alto" type="number" value="3.00" min="0.6" max="7" step="0.05" inputmode="decimal"></div>
-      <div class="field"><label for="in-sep">Separación entre montantes (m)</label><input id="in-sep" type="number" value="0.40" min="0.20" max="0.60" step="0.05" inputmode="decimal"></div>
-      <div class="field"><label for="in-desc">Descuento por vanos (m², puertas/ventanas)</label><input id="in-desc" type="number" value="0.00" min="0" max="1000" step="0.1" inputmode="decimal"></div>
-      <p class="hint">El descuento de vanos se aplica solo al m² teórico de yeso-cartón, no al despiece físico ni a la estructura (criterio conservador de pedido).</p>
+      <div class="par-grid">
+        <div class="field"><label for="in-largo">Largo (m)</label><input id="in-largo" type="number" value="5.00" min="0.6" max="500" step="0.05" inputmode="decimal"></div>
+        <div class="field"><label for="in-alto">Alto losa a losa (m)</label><input id="in-alto" type="number" value="3.00" min="0.6" max="7" step="0.05" inputmode="decimal"></div>
+        <div class="field"><label for="in-sep">Separación montantes (m)</label><input id="in-sep" type="number" value="0.40" min="0.20" max="0.60" step="0.05" inputmode="decimal"></div>
+        <div class="field"><label for="in-desc">Descuento vanos (m²)</label><input id="in-desc" type="number" value="0.00" min="0" max="1000" step="0.1" inputmode="decimal"></div>
+      </div>
+      <p class="hint">El descuento de vanos se aplica solo al m² teórico de yeso-cartón, no al despiece físico ni a la estructura.</p>
     </div>
     <div class="card">
       <h3>Configuración de yeso-cartón (15 mm)</h3>
@@ -436,6 +513,7 @@ footer .sep{opacity:.35}
   </details>
 </section>
 
+<div class="col-res">
 <section aria-labelledby="s-res">
   <h2 id="s-res"><span class="n">02</span>Estructura (muro actual)</h2>
   <div class="hero2" aria-live="polite">
@@ -537,6 +615,8 @@ footer .sep{opacity:.35}
   </table></div>
   <p class="note" id="nota-yeso" aria-live="polite"></p>
 </section>
+</div>
+</div>
 
 <section aria-labelledby="s-hist">
   <h2 id="s-hist"><span class="n">04</span>Resumen de tabiques cubicados</h2>
@@ -573,7 +653,7 @@ footer .sep{opacity:.35}
   <span class="sep">·</span>
   <span>Desarrollado por <b>Patricio Farías</b></span>
   <span class="sep">·</span>
-  <span>Versión lógica <b>v07.7</b> · 2026.11</span>
+  <span>Versión lógica <b>v07.8</b> · 2026.11</span>
   <span class="sep">·</span>
   <span>Supuestos: C 2400 · U 3000 · traslapo 600 · holgura 2 mm · plancha YC 1,20 × 2,40 m</span>
 </footer>
@@ -593,7 +673,7 @@ footer .sep{opacity:.35}
 (function(){
 'use strict';
 
-const APP_VERSION  = 'v07.7';
+const APP_VERSION  = 'v07.8';
 const APP_REVISION = '2026.11';
 const BARRA_C   = 2400;
 const BARRA_U   = 3000;
@@ -818,12 +898,12 @@ function render(){
   const c  = calcularAcero(g.largo, g.alto, g.sep);
   const yc = calcularYeso(g.largo, g.alto, g.capasA, g.tipoA, g.capasB, g.tipoB, g.desc);
 
-  $('k-tc').textContent = fmtN(c.barrasC);
-  $('k-tu').textContent = fmtN(c.barrasU);
-  $('k-tt').textContent = c.traslapos > 0 ? fmtN(c.traslapos) : '—';
+  cifra($('k-tc'), c.barrasC);
+  cifra($('k-tu'), c.barrasU);
+  if (c.traslapos > 0) cifra($('k-tt'), c.traslapos); else $('k-tt').textContent = '—';
   const totalBarras = $('k-bt');
   const txtTotal = fmtN(c.barrasC + c.barrasU);
-  totalBarras.textContent = txtTotal;
+  cifra(totalBarras, c.barrasC + c.barrasU);
   totalBarras.style.fontSize = txtTotal.length > 6 ? '26px'
                              : txtTotal.length > 4 ? '32px' : '';
 
@@ -851,10 +931,10 @@ function render(){
     nt.innerHTML = '<b>Sin traslapos:</b> alto útil '+fmtN(c.Hu)+' mm ≤ 2400 mm, cada montante es una sola pieza.';
   }
 
-  $('k-yc-m2').textContent       = fmt(yc.m2_total);
-  $('k-yc-planchas').textContent = fmtN(yc.planchas_total);
-  $('k-yc-jv').textContent       = fmtN(yc.juntasVert);
-  $('k-yc-jh').textContent       = fmtN(yc.juntasHoriz);
+  cifra($('k-yc-m2'), yc.m2_total, 2);
+  cifra($('k-yc-planchas'), yc.planchas_total);
+  cifra($('k-yc-jv'), yc.juntasVert);
+  cifra($('k-yc-jh'), yc.juntasHoriz);
 
   const nombres = {ST:'Estándar', RH:'Resistente humedad', RF:'Resistente fuego'};
   let ycRows = '';
@@ -871,6 +951,7 @@ function render(){
   $('tbl-yeso').innerHTML = ycRows;
 
   renderHero(g, c);
+  renderStrip(g, c, yc, renderHero.ultimoAprov || 0);
   dibujarElevacion(g, c, yc);
 
   const ny = $('nota-yeso');
@@ -914,6 +995,45 @@ function cortesMontante(variante, p, r){
   return y;
 }
 
+/* ---------- numeros animados ---------- */
+/* Transicion corta al cambiar una cifra: da respuesta visible al editar
+   un parametro. El valor final siempre se escribe exacto. */
+const animaciones = new WeakMap();
+function cifra(el, valor, dec){
+  if (!el) return;
+  const destino = isFinite(valor) ? valor : 0;
+  const fin = dec ? fmt(destino) : fmtN(destino);
+  const previo = animaciones.get(el);
+  if (previo){ cancelAnimationFrame(previo.id); }
+  const desde = previo ? previo.valor : parseFloat(String(el.textContent).replace(/\./g,'').replace(',','.'));
+  if (!isFinite(desde) || Math.abs(destino - desde) < 0.005 ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    el.textContent = fin;
+    animaciones.set(el, {valor: destino, id: 0});
+    return;
+  }
+  const t0 = performance.now(), DUR = 320;
+  const paso = t => {
+    const k = Math.min(1, (t - t0) / DUR);
+    const e = 1 - Math.pow(1 - k, 3);
+    const v = desde + (destino - desde) * e;
+    el.textContent = dec ? fmt(v) : fmtN(v);
+    if (k < 1){ animaciones.set(el, {valor: destino, id: requestAnimationFrame(paso)}); }
+    else { el.textContent = fin; animaciones.set(el, {valor: destino, id: 0}); }
+  };
+  animaciones.set(el, {valor: destino, id: requestAnimationFrame(paso)});
+}
+
+/* ---------- barra fija de cifras ---------- */
+function renderStrip(g, c, yc, aprov){
+  $('st-id').textContent  = g.nombre;
+  $('st-dim').textContent = fmt(g.largo)+' × '+fmt(g.alto)+' m';
+  cifra($('st-c'), c.barrasC);
+  cifra($('st-u'), c.barrasU);
+  cifra($('st-p'), yc.planchas_total);
+  $('st-a').textContent = fmtN(aprov*100)+' %';
+}
+
 /* ---------- panel del acero ---------- */
 const RING_C = 2*Math.PI*100, GAUGE_C = 2*Math.PI*48, GAUGE_ARC = GAUGE_C*0.75, N_TICKS = 72;
 (function crearMarcas(){
@@ -942,6 +1062,7 @@ function renderHero(g, c){
   const area  = g.largo * g.alto;
   const tot   = c.barrasC + c.barrasU;
 
+  renderHero.ultimoAprov = aprov;
   $('ring-val').setAttribute('stroke-dasharray', (aprov*RING_C).toFixed(1)+' '+RING_C.toFixed(1));
   const nOn = Math.round(aprov * N_TICKS);
   document.querySelectorAll('#ring-ticks .ring-tick').forEach((t,i) => t.classList.toggle('on', i < nOn));
@@ -1173,6 +1294,7 @@ function agregarAlHistorial(){
     editandoId = null;
     $('hint-edit').hidden = true;
     $('b-add').textContent = 'Añadir al resumen';
+    $('b-add-strip').textContent = 'Añadir';
     toast('Muro actualizado');
   } else {
     historial.push(registro);
@@ -1203,6 +1325,7 @@ function editar(id){
   if (it.capasB > 0) ultimaCaraB = {capas:it.capasB, tipo:it.tipoB};
   editandoId = id;
   $('b-add').textContent = 'Guardar cambios';
+  $('b-add-strip').textContent = 'Guardar';
   const h = $('hint-edit');
   h.hidden = false;
   h.textContent = 'Editando «'+it.nombre+'». Guarda los cambios o recarga otro muro.';
@@ -1439,6 +1562,7 @@ async function exportarXLS(){
   $(id).addEventListener('input', renderHistorial);
   $(id).addEventListener('change', () => { sincronizarInput(id); renderHistorial(); });
 });
+$('in-nombre').addEventListener('input', () => { $('st-id').textContent = $('in-nombre').value.trim() || 'Muro sin nombre'; });
 $('in-tag-tabique').addEventListener('change', aplicarTag);
 
 document.querySelectorAll('input[name="in-tipo-muro"]').forEach(radio => {
@@ -1469,6 +1593,7 @@ $('b-calc').addEventListener('click', () => {
   render(); renderHistorial(); toast('Valores normalizados y recalculados');
 });
 $('b-add').addEventListener('click', agregarAlHistorial);
+$('b-add-strip').addEventListener('click', agregarAlHistorial);
 $('b-csv').addEventListener('click', exportCSVActual);
 $('b-csv-total').addEventListener('click', exportCSVTotal);
 $('b-xls').addEventListener('click', exportarXLS);

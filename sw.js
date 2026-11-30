@@ -1,7 +1,7 @@
 /* Service worker del Cubicador Interhaus.
    Cache-first con revalidacion en segundo plano.
    El nombre del cache incluye la version: al publicar una nueva, la anterior se descarta. */
-const CACHE = 'cubicador-v07.7';
+const CACHE = 'cubicador-v07.8';
 const ARCHIVOS = [
   './', './index.html', './manifest.webmanifest',
   './assets/icon-192.png', './assets/icon-512.png',
